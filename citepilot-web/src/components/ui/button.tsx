@@ -42,9 +42,9 @@ const variantStyles: Record<string, string> = {
   "primary-teal":
     "bg-[#1E5E4B] text-white border border-[#1E5E4B] hover:bg-[#174A3B] hover:border-[#174A3B] active:bg-[#123A2F] active:border-[#123A2F] focus-visible:ring-[#1E5E4B] focus-visible:ring-offset-white font-bold",
 
-  // Secondary Dark Outlined
+  // Secondary Outlined (matches green-theme-preview.html ghost button)
   secondary:
-    "bg-transparent text-[#221d16] border border-[#221d16] hover:bg-[#221d16] hover:text-white hover:border-[#221d16] active:bg-[#221d16] active:text-white active:border-[#221d16] focus-visible:ring-[#221d16] focus-visible:ring-offset-white font-semibold",
+    "bg-transparent text-[#221d16] border border-[#C7BC9F] hover:bg-[#faf6ec] hover:border-[#221d16] active:bg-[#f1ebdc] focus-visible:ring-[#1E5E4B] focus-visible:ring-offset-white font-semibold",
   "secondary-dark":
     "bg-transparent text-[#221d16] border border-[#221d16] hover:bg-[#221d16] hover:text-white hover:border-[#221d16] active:bg-[#221d16] active:text-white active:border-[#221d16] focus-visible:ring-[#221d16] focus-visible:ring-offset-white font-semibold",
 
@@ -106,7 +106,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         aria-busy={isLoading ? "true" : undefined}
         className={[
           "group inline-flex items-center justify-center select-none cursor-pointer tracking-[-0.01em]",
-          "rounded-lg shadow-none", // Strict 8px radius standard, zero drop shadows
+          "rounded-[10px] shadow-none", // 10px control radius matching green-theme-preview.html
           "transition-all duration-150 ease-in-out",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
           "disabled:opacity-50 disabled:cursor-not-allowed",

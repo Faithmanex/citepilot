@@ -39,7 +39,7 @@ export default function BrandLogo({
       onClick={onClick}
       role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}
-      aria-label="CitePilot Home"
+      aria-label="CitePilot by Formatly — Home"
     >
       {/* Signature Concentric Checkmark Emblem */}
       <span
@@ -54,23 +54,32 @@ export default function BrandLogo({
       </span>
 
       {showText && (
-        <div className="flex items-baseline gap-1.5 leading-none">
-          <span
-            className={`font-display font-extrabold tracking-tight ${textSize} ${
-              isDark ? "text-white" : "text-[#221d16]"
-            }`}
-          >
-            CitePilot
-          </span>
-          {subtitle && (
+        <div className="flex flex-col leading-none whitespace-nowrap">
+          <div className="flex items-baseline gap-1.5">
             <span
-              className={`text-xs font-mono font-bold uppercase tracking-wider ${
-                isDark ? "text-slate-400" : "text-[#6b6152]"
+              className={`font-display font-extrabold tracking-tight ${textSize} ${
+                isDark ? "text-white" : "text-[#221d16]"
               }`}
             >
-              {subtitle}
+              CitePilot
             </span>
-          )}
+            {subtitle && (
+              <span
+                className={`text-xs font-mono font-bold uppercase tracking-wider ${
+                  isDark ? "text-slate-400" : "text-[#6b6152]"
+                }`}
+              >
+                {subtitle}
+              </span>
+            )}
+          </div>
+          <span
+            className={`mt-0.5 text-[9px] font-sans font-semibold uppercase tracking-[0.14em] whitespace-nowrap ${
+              isDark ? "text-slate-400" : "text-[#6b6152]"
+            }`}
+          >
+            by Formatly
+          </span>
         </div>
       )}
     </div>

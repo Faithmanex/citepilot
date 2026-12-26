@@ -39,14 +39,14 @@ function ModeToggle({
     <div
       role="group"
       aria-label="Audit scope"
-      className="bg-[#faf6ec] border border-[#d9cfb8] rounded-lg p-1 flex items-center gap-1"
+      className="bg-[#faf6ec] border border-[#C7BC9F] rounded-[10px] p-1 flex items-center gap-1"
     >
       <button
         type="button"
         aria-pressed={mode === "full"}
-        className={`px-3 py-1 rounded-md text-xs font-bold transition-all cursor-pointer ${
+        className={`px-3 py-1 rounded-[7px] text-xs font-bold transition-all cursor-pointer ${
           mode === "full"
-            ? "bg-[#ffffff] text-[#221d16] border border-[#d9cfb8] shadow-none"
+            ? "bg-[#ffffff] text-[#221d16] border border-[#C7BC9F] shadow-none"
             : "text-[#5c5344] hover:text-[#221d16]"
         }`}
         onClick={() => onModeChange("full")}
@@ -56,9 +56,9 @@ function ModeToggle({
       <button
         type="button"
         aria-pressed={mode === "reference_only"}
-        className={`px-3 py-1 rounded-md text-xs font-bold transition-all cursor-pointer ${
+        className={`px-3 py-1 rounded-[7px] text-xs font-bold transition-all cursor-pointer ${
           mode === "reference_only"
-            ? "bg-[#ffffff] text-[#221d16] border border-[#d9cfb8] shadow-none"
+            ? "bg-[#ffffff] text-[#221d16] border border-[#C7BC9F] shadow-none"
             : "text-[#5c5344] hover:text-[#221d16]"
         }`}
         onClick={() => onModeChange("reference_only")}
@@ -78,7 +78,7 @@ function StyleSelect({
 }) {
   return (
     <select
-      className="bg-[#ffffff] border border-[#8f836c] text-[#221d16] text-xs font-bold h-9 px-3 rounded-lg outline-none focus:border-[#1E5E4B] transition-colors cursor-pointer"
+      className="bg-[#ffffff] border border-[#C7BC9F] hover:border-[#1E5E4B] text-[#221d16] text-xs font-bold h-9 py-0 px-3 leading-none rounded-[10px] outline-none focus:border-[#1E5E4B] transition-colors cursor-pointer"
       value={style}
       onChange={(e) => onStyleChange(e.target.value as CitationStyle)}
       aria-label="Citation style"
@@ -133,7 +133,7 @@ export default function Topbar({
 
   return (
     <header
-      className="sticky top-0 z-30 bg-[#ffffff] border-b border-[#d9cfb8] px-4 sm:px-6 py-2.5 sm:py-3 shadow-none"
+      className="sticky top-0 z-30 bg-[#ffffff] border-b border-[#C7BC9F] px-4 sm:px-6 py-2.5 sm:py-3 shadow-none"
       role="banner"
     >
       <div className="flex items-center gap-3 flex-wrap justify-between">
@@ -153,10 +153,10 @@ export default function Topbar({
           )}
 
           <div
-            className={`flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-lg border transition-all ${
+            className={`flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-[10px] border transition-all ${
               hasDocument
                 ? "bg-[#E7F0EC] border-[#BFD3C0] text-[#1E5E4B]"
-                : "bg-[#faf6ec] border-[#d9cfb8] text-[#5c5344]"
+                : "bg-[#faf6ec] border-[#C7BC9F] text-[#5c5344]"
             }`}
           >
             <FileText className="w-3.5 h-3.5 flex-none" aria-hidden="true" />
@@ -181,7 +181,7 @@ export default function Topbar({
           <button
             type="button"
             data-testid="run-audit-btn"
-            className="flex items-center gap-2 h-10 px-4 bg-[#1E5E4B] hover:bg-[#174A3B] text-white font-bold text-xs rounded-lg shadow-none transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 h-9 px-4 bg-[#1E5E4B] hover:bg-[#174A3B] active:bg-[#123A2F] text-white font-bold text-xs rounded-[10px] shadow-none transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             onClick={onRunAudit}
             disabled={progress.visible || !hasDocument}
             aria-label="Run citation audit"

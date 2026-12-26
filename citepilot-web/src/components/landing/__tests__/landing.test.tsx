@@ -4,7 +4,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, cleanup, act } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 
-import Header, { NAV_CATEGORIES } from "../Header";
+import Header, { NAV_LINKS } from "../Header";
 import Hero from "../Hero";
 import FeatureTriptych from "../FeatureTriptych";
 import EnterpriseBand from "../EnterpriseBand";
@@ -52,40 +52,23 @@ describe("Milestone 3: Header Component (Header.tsx)", () => {
     expect(logo).toHaveTextContent("✓");
   });
 
-  it("renders all 5 center desktop navigation dropdown triggers", () => {
+  it("renders 4 flat desktop navigation links without dropdowns", () => {
     render(<Header />);
-    NAV_CATEGORIES.forEach((cat) => {
-      const trigger = screen.getByTestId(`nav-trigger-${cat.id}`);
-      expect(trigger).toBeInTheDocument();
-      expect(trigger).toHaveTextContent(cat.label);
+    NAV_LINKS.forEach((item) => {
+      const link = screen.getByTestId(`nav-link-${item.id}`);
+      expect(link).toBeInTheDocument();
+      expect(link).toHaveTextContent(item.label);
+      expect(link).toHaveAttribute("href", item.href);
     });
+    expect(screen.queryByTestId("header-btn-login")).toBeNull();
   });
 
-  it("opens dropdown popover on click or hover and displays items with descriptions", () => {
+  it("renders desktop CTA button and triggers router navigation", () => {
     render(<Header />);
-    const productTrigger = screen.getByTestId("nav-trigger-product");
-
-    // Click trigger to open dropdown
-    fireEvent.click(productTrigger);
-    const popover = screen.getByTestId("nav-popover-product");
-    expect(popover).toBeInTheDocument();
-    expect(popover).toHaveTextContent("Citation & Claim Auditor");
-    expect(popover).toHaveTextContent("Retraction & Integrity Watch");
-    expect(popover).toHaveTextContent("Style Engine (APA/MLA/IEEE)");
-    expect(popover).toHaveTextContent("Findings Summary");
-  });
-
-  it("renders desktop CTA buttons and triggers router navigation", () => {
-    render(<Header />);
-    const loginBtn = screen.getByTestId("header-btn-login");
     const signupBtn = screen.getByTestId("header-btn-signup");
 
-    expect(loginBtn).toBeInTheDocument();
     expect(signupBtn).toBeInTheDocument();
-    expect(signupBtn).toHaveTextContent("Get CitePilot — it's free");
-
-    fireEvent.click(loginBtn);
-    expect(mockPush).toHaveBeenCalledWith("/login");
+    expect(signupBtn).toHaveTextContent("Check your manuscript");
 
     fireEvent.click(signupBtn);
     expect(mockPush).toHaveBeenCalledWith("/dashboard");
@@ -101,19 +84,12 @@ describe("Milestone 3: Header Component (Header.tsx)", () => {
     // Open drawer
     fireEvent.click(toggleBtn);
     expect(screen.getByTestId("header-mobile-drawer")).toBeInTheDocument();
+    expect(screen.getByTestId("mobile-nav-link-product")).toHaveTextContent("Product");
 
-    // Expand mobile category
-    const mobileCatBtn = screen.getByTestId("mobile-nav-cat-product");
-    fireEvent.click(mobileCatBtn);
-    expect(screen.getByTestId("mobile-nav-items-product")).toBeInTheDocument();
-    expect(screen.getByTestId("mobile-nav-items-product")).toHaveTextContent(
-      "Citation & Claim Auditor"
-    );
-
-    // Click mobile login button
-    const mobileLoginBtn = screen.getByTestId("mobile-btn-login");
-    fireEvent.click(mobileLoginBtn);
-    expect(mockPush).toHaveBeenCalledWith("/login");
+    // Click mobile primary CTA button
+    const mobileCtaBtn = screen.getByTestId("mobile-btn-signup");
+    fireEvent.click(mobileCtaBtn);
+    expect(mockPush).toHaveBeenCalledWith("/dashboard");
   });
 });
 
@@ -130,12 +106,14 @@ describe("Milestone 3: Hero Component (Hero.tsx)", () => {
 
   it("renders display headline in Manrope with tight tracking", () => {
     render(<Hero />);
+    const badge = screen.getByTestId("hero-badge");
+    expect(badge).toHaveTextContent("Academic Citation Checker");
+
     const headline = screen.getByTestId("hero-headline");
     expect(headline).toBeInTheDocument();
     expect(headline).toHaveClass("font-display");
-    expect(headline).toHaveClass("tracking-[-0.0100em]");
-    expect(headline).toHaveTextContent("Verify every citation.");
-    expect(headline).toHaveTextContent("Before your reader does.");
+    expect(headline).toHaveTextContent("Check your citations");
+    expect(headline).toHaveTextContent("before you submit.");
   });
 
   it("renders centered editorial subtext and legal microcopy", () => {
@@ -143,7 +121,7 @@ describe("Milestone 3: Hero Component (Hero.tsx)", () => {
     const subtext = screen.getByTestId("hero-subtext");
     expect(subtext).toBeInTheDocument();
     expect(subtext).toHaveTextContent(
-      "CitePilot audits a manuscript in one pass for missing references"
+      "CitePilot checks your manuscript for missing references, mismatched citations, and retracted sources"
     );
 
     const microcopy = screen.getByTestId("hero-microcopy");
@@ -153,32 +131,41 @@ describe("Milestone 3: Hero Component (Hero.tsx)", () => {
     expect(microcopy).toHaveTextContent("Your text is never used for training");
   });
 
-  it("renders dual CTAs and handles primary and demo explore actions", () => {
+  it("renders dual CTAs and handles primary and see-how actions", () => {
+    const howSection = document.createElement("section");
+    howSection.id = "how";
+    document.body.appendChild(howSection);
+
     render(<Hero />);
     const primaryBtn = screen.getByTestId("hero-btn-primary");
     const demoBtn = screen.getByTestId("hero-btn-demo");
 
-    expect(primaryBtn).toBeInTheDocument();
-    expect(demoBtn).toBeInTheDocument();
+    expect(primaryBtn).toHaveTextContent("Check your manuscript");
+    expect(demoBtn).toHaveTextContent("See how it works");
 
     fireEvent.click(primaryBtn);
     expect(mockPush).toHaveBeenCalledWith("/dashboard");
 
     fireEvent.click(demoBtn);
     expect(window.HTMLElement.prototype.scrollIntoView).toHaveBeenCalled();
+
+    howSection.remove();
   });
 
-  it("embeds and renders InteractiveDemoEditor inside the 1200px showcase container", () => {
+  it("renders style chips and static manuscript preview card", () => {
     render(<Hero />);
+    const chips = screen.getByTestId("hero-style-chips");
+    expect(chips).toHaveTextContent("APA 7");
+    expect(chips).toHaveTextContent("Vancouver");
+
     const demoContainer = screen.getByTestId("hero-demo-container");
     expect(demoContainer).toBeInTheDocument();
-    expect(demoContainer).toHaveTextContent("See CitePilot on an example document");
-    expect(demoContainer).toHaveTextContent("No sign-up needed");
-
-    // Verify the demo reuses the production editor surface
-    expect(screen.getByTestId("interactive-demo-editor")).toBeInTheDocument();
-    expect(screen.getByTestId("document-editor-canvas")).toBeInTheDocument();
-    expect(screen.getByTestId("findings-summary")).toBeInTheDocument();
+    expect(demoContainer).toHaveTextContent("ch3_literature_review.docx — page 14");
+    expect(demoContainer).toHaveTextContent("Live Audit Preview");
+    expect(screen.getByTestId("hero-preview-manuscript")).toHaveTextContent("(Alavi & Reyes, 2021)");
+    expect(screen.getByTestId("hero-preview-findings")).toHaveTextContent("Verified");
+    expect(screen.getByTestId("hero-preview-findings")).toHaveTextContent("Check Info");
+    expect(screen.getByTestId("hero-preview-findings")).toHaveTextContent("Unverified");
   });
 });
 
@@ -242,7 +229,7 @@ describe("Milestone 3: EnterpriseBand Component (EnterpriseBand.tsx)", () => {
   it("renders full-bleed teal band with white headings and dual ghost CTAs", () => {
     render(<EnterpriseBand />);
     const band = screen.getByTestId("landing-enterprise-band");
-    expect(band).toHaveClass("bg-[#2c3e8c]");
+    expect(band).toHaveClass("bg-[#1E5E4B]");
     expect(band).toHaveClass("text-white");
 
     expect(screen.getByTestId("enterprise-badge")).toHaveTextContent("For institutions");
@@ -402,7 +389,7 @@ describe("Milestone 3: Footer Component (Footer.tsx)", () => {
   it("renders copyright without fabricated uptime claims", () => {
     const { container } = render(<Footer />);
     const copyright = screen.getByTestId("footer-copyright");
-    expect(copyright).toHaveTextContent("CitePilot Inc. All rights reserved.");
+    expect(copyright).toHaveTextContent("CitePilot, a Formatly product. All rights reserved.");
     expect(container.textContent ?? "").not.toMatch(/uptime/i);
   });
 
@@ -436,9 +423,9 @@ describe("Milestone 3: LandingView Master Page Assembly (LandingView.tsx)", () =
     // 1. Header
     expect(screen.getByTestId("landing-header")).toBeInTheDocument();
 
-    // 2. Hero with Interactive Demo
+    // 2. Hero with Static Manuscript Preview
     expect(screen.getByTestId("landing-hero")).toBeInTheDocument();
-    expect(screen.getByTestId("interactive-demo-editor")).toBeInTheDocument();
+    expect(screen.getByTestId("hero-preview-manuscript")).toBeInTheDocument();
 
     // 3. FeatureTriptych
     expect(screen.getByTestId("landing-feature-triptych")).toBeInTheDocument();

@@ -82,17 +82,22 @@ export default function Footer() {
               <Link
                 href="/"
                 className="inline-flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5E4B] rounded-lg"
-                aria-label="CitePilot Home"
+                aria-label="CitePilot by Formatly — Home"
                 data-testid="footer-logo"
               >
                 <span
-                  className="w-7 h-7 rounded-full border border-[#285235]/60 bg-[#141f16] text-[#6f9578] flex items-center justify-center font-black text-xs shadow-none"
+                  className="w-7 h-7 rounded-[999px] border border-[#1E5E4B]/60 bg-[#123A2F] text-[#BFD3C0] flex items-center justify-center font-black text-xs shadow-none"
                   aria-hidden="true"
                 >
                   ✓
                 </span>
-                <span className="font-display font-extrabold text-xl text-white tracking-tight">
-                  CitePilot
+                <span className="flex flex-col leading-none">
+                  <span className="font-display font-extrabold text-xl text-white tracking-tight">
+                    CitePilot
+                  </span>
+                  <span className="mt-0.5 text-[9px] font-sans font-semibold uppercase tracking-[0.14em] text-[#BFD3C0]">
+                    by Formatly
+                  </span>
                 </span>
               </Link>
 
@@ -103,6 +108,16 @@ export default function Footer() {
                 Empowering researchers, university labs, and peer reviewers with automated citation
                 and reference-list checks, Crossref metadata verification, and source integrity auditing.
               </p>
+
+              <a
+                href="https://formatlyapp.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#BFD3C0] hover:text-white transition-colors"
+              >
+                formatlyapp.com
+                <ExternalLink className="w-3 h-3" aria-hidden="true" />
+              </a>
             </div>
 
           </div>
@@ -163,7 +178,7 @@ export default function Footer() {
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-[#d9cfb8] font-mono">
           {/* Copyright */}
           <div data-testid="footer-copyright">
-            &copy; {currentYear} CitePilot Inc. All rights reserved.
+            &copy; {currentYear} CitePilot, a Formatly product. All rights reserved.
           </div>
 
           {/* Social Links */}

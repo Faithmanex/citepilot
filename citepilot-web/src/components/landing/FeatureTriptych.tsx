@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { Badge } from "@/components/ui/badge";
 import { Search, AlertTriangle, ShieldCheck } from "lucide-react";
 
 interface Capability {
@@ -54,7 +53,7 @@ const CAPABILITIES: Capability[] = [
     icon: ShieldCheck,
     badgeLabel: "03 · REFERENCES",
     badgeVariant: "red",
-    iconColor: "#a32b21",
+    iconColor: "#961E14",
     iconBg: "#f3dcd6",
     title: "Check sources for retraction and reuse",
     description:
@@ -70,82 +69,78 @@ const CAPABILITIES: Capability[] = [
 export default function FeatureTriptych() {
   return (
     <section
-      className="w-full bg-white py-16 sm:py-20 md:py-28 border-b border-[#d9cfb8]"
+      className="w-full bg-[#f1ebdc] py-14 sm:py-20 border-b border-[#C7BC9F]"
       id="features"
       role="region"
       aria-label="What CitePilot checks"
       data-testid="landing-feature-triptych"
     >
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1180px] mx-auto px-4 sm:px-7">
         {/* Section Header */}
-        <div className="text-center max-w-[760px] mx-auto mb-12 sm:mb-16">
-          <Badge
-            variant="teal"
-            size="sm"
-            className="mb-3 uppercase tracking-wider font-mono"
+        <div className="text-center max-w-[640px] mx-auto mb-10 sm:mb-12">
+          <div
+            className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#1E5E4B]"
             data-testid="triptych-badge"
           >
             What CitePilot checks
-          </Badge>
+          </div>
           <h2
-            className="font-display font-extrabold text-[28px] sm:text-[36px] md:text-[40px] text-[#221d16] tracking-tight leading-[1.2]"
+            className="mt-2.5 font-display font-extrabold text-[26px] sm:text-[34px] md:text-[36px] text-[#221d16] tracking-[-0.02em] leading-[1.15]"
             data-testid="triptych-headline"
           >
             Specific findings you can act on
           </h2>
           <p
-            className="mt-4 text-[16px] sm:text-[18px] text-[#5c5344] leading-relaxed"
+            className="mt-2.5 text-[15px] sm:text-[16px] text-[#5c5344] leading-[1.6]"
             data-testid="triptych-subtext"
           >
             Every audit lists the exact citation, claim, and reference problems it found — with a
-            suggested fix for each, and no score to interpret.
+            suggested fix for each.
           </p>
         </div>
 
         {/* 3-Card Triptych Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
-          {CAPABILITIES.map((capability) => {
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch">
+          {CAPABILITIES.map((capability, idx) => {
             const Icon = capability.icon;
+            const num = String(idx + 1).padStart(2, "0");
             return (
               <div
                 key={capability.id}
-                className="flex flex-col rounded-[8px] bg-white border border-[#d9cfb8] overflow-hidden transition-all duration-200 hover:border-[#d9cfb8] shadow-none"
+                className="flex flex-col rounded-[16px] bg-[#faf6ec] border border-[#C7BC9F] p-6 transition-colors duration-150 hover:border-[#1E5E4B]/50 shadow-none"
                 data-testid={`triptych-card-${capability.id}`}
               >
-                {/* Icon header */}
-                <div className="bg-[#faf6ec] border-b border-[#d9cfb8] p-6 flex items-center gap-3">
-                  <span
-                    className="w-10 h-10 rounded-[8px] flex items-center justify-center flex-none"
-                    style={{ backgroundColor: capability.iconBg }}
-                  >
+                {/* Top Icon & Kicker Row */}
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <span className="w-[42px] h-[42px] rounded-[10px] bg-[#E7F0EC] text-[#1E5E4B] border border-[#BFD3C0] flex items-center justify-center font-extrabold text-sm flex-none">
+                    {num}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold tracking-wider text-[#5c5344]">
                     <Icon
-                      className="w-5 h-5"
+                      className="w-3.5 h-3.5"
                       style={{ color: capability.iconColor }}
                       aria-hidden="true"
                     />
-                  </span>
-                  <span className="text-[12px] font-mono font-bold tracking-wider text-[#5c5344]">
                     {capability.badgeLabel}
                   </span>
                 </div>
 
                 {/* Card Content */}
-                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
+                <div className="flex-1 flex flex-col justify-between space-y-5">
                   <div>
-                    <h3 className="font-display font-bold text-[20px] sm:text-[22px] text-[#221d16] tracking-tight leading-snug mb-2.5">
+                    <h3 className="font-display font-bold text-[18px] sm:text-[19px] text-[#221d16] tracking-tight leading-snug mb-2">
                       {capability.title}
                     </h3>
-                    <p className="text-[14.5px] text-[#5c5344] leading-[1.6]">
+                    <p className="text-[14px] text-[#5c5344] leading-[1.6]">
                       {capability.description}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-[#d9cfb8] space-y-2 font-sans text-[13px] text-[#221d16]">
+                  <div className="pt-4 border-t border-[#C7BC9F]/70 space-y-2 font-sans text-[13px] text-[#221d16]">
                     {capability.bullets.map((bullet) => (
                       <div key={bullet} className="flex items-start gap-2">
                         <span
-                          className="w-1.5 h-1.5 rounded-full mt-1.5 flex-none"
-                          style={{ backgroundColor: capability.iconColor }}
+                          className="w-1.5 h-1.5 rounded-[999px] mt-1.5 flex-none bg-[#1E5E4B]"
                           aria-hidden="true"
                         />
                         <span>{bullet}</span>

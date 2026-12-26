@@ -9,6 +9,7 @@
   --color-teal-active: #123A2F;
   --color-teal-tint: #E7F0EC;
   --color-teal-border: #BFD3C0;
+  --color-teal-accent: #10B981;
 
   --color-midnight-navy: #14181f;
   --color-ink-black: #221d16;
@@ -17,9 +18,9 @@
   --color-graphite: #5c5344;
   /* Faint text: darkened from #948a76 (3.41:1) to meet AA on white/paper. */
   --color-steel: #6b6152;
-  --color-silver: #d9cfb8;
-  --color-ash: #d9cfb8;
-  --color-fog: #d9cfb8;
+  --color-silver: #C7BC9F;
+  --color-ash: #C7BC9F;
+  --color-fog: #C7BC9F;
   --color-cloud: #faf6ec;
   --color-paper: #f1ebdc;
   /* Control borders need 3:1 against their surface (WCAG 1.4.11). */
@@ -55,13 +56,13 @@
   --color-status-slate: #14181f;
   --color-status-slate-text: #5c5344;
   --color-status-slate-bg: #faf6ec;
-  --color-status-slate-border: #d9cfb8;
+  --color-status-slate-border: #C7BC9F;
 
   /* Red / Error / Retraction Alert */
-  --color-status-error: #a32b21;
+  --color-status-error: #961E14;
   --color-status-error-bg: #f3dcd6;
   --color-status-error-border: #ddb3aa;
-  --color-status-red: #a32b21;
+  --color-status-red: #961E14;
   --color-status-red-bg: #f3dcd6;
   --color-status-red-border: #ddb3aa;
 
@@ -81,8 +82,8 @@
   --color-ink-faint: #6b6152;
   --color-paper-card: #faf6ec;
   --color-card: #ffffff;
-  --color-rule: #d9cfb8;
-  --color-line: #d9cfb8;
+  --color-rule: #C7BC9F;
+  --color-line: #C7BC9F;
   --color-brand: #1E5E4B;
   --color-brand-hover: #174A3B;
   --color-brand-bg: #E7F0EC;
@@ -90,7 +91,7 @@
   --color-verified-bg: #dee8dd;
   --color-warning: #7a530c;
   --color-warning-bg: #f1e4c8;
-  --color-error: #a32b21;
+  --color-error: #961E14;
   --color-error-bg: #f3dcd6;
   --color-focus-ring: #1E5E4B;
 
@@ -104,16 +105,16 @@
   --color-dash-ink-faint: #6b6152;
 
   /* ==========================================================================
-     Strict 8px Border Radius Standard (No Pills / No Oversized Corners)
+     Green Theme Border Radius System (10px Controls, 16px Cards, 999px Pills)
      ========================================================================== */
-  --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 8px;
-  --radius-lg: 8px;
-  --radius-xl: 8px;
-  --radius-2xl: 8px;
-  --radius-3xl: 8px;
-  --radius-full: 8px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 16px;
+  --radius-2xl: 16px;
+  --radius-3xl: 16px;
+  --radius-full: 999px;
 
   /* ==========================================================================
      Flat Surface Elevation (Zero Drop Shadows Default)
@@ -128,14 +129,15 @@
   --shadow-2xl: none;
 
   /* ==========================================================================
-     Typography Font Families & Metrics
+     Typography Font Families & Metrics (matches green-theme-preview.html)
      ========================================================================== */
-  --font-display: var(--font-dash), "Manrope", var(--font-sans), sans-serif;
-  --font-sans: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-mono), "JetBrains Mono", monospace;
-  --font-dash: var(--font-dash), "Manrope", sans-serif;
-  --font-type: var(--font-type), "Courier Prime", monospace;
-  --font-hand: var(--font-hand), "Caveat", cursive;
+  --font-display: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-serif: Georgia, "Times New Roman", Times, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-dash: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-type: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-hand: Georgia, "Times New Roman", serif;
 
   /* ==========================================================================
      Layout Containers
@@ -242,7 +244,7 @@
     min-width: 44px;
     text-decoration: none;
     cursor: pointer;
-    border-radius: 8px;
+    border-radius: 10px;
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
     border: 1px solid var(--color-ink-black);
   }
@@ -306,7 +308,7 @@
     background-color: var(--color-teal-primary);
     color: #ffffff;
     border: 1px solid var(--color-teal-primary);
-    border-radius: 8px;
+    border-radius: 10px;
     padding: 10px 18px;
     font-family: var(--font-display);
     font-size: 14px;
@@ -340,7 +342,7 @@
     color: var(--color-teal-hover);
   }
 
-  /* Status Tags & Badges (8px Radius & 1px Hairline Border) */
+  /* Status Tags & Badges (Pill Radius & 1px Hairline Border) */
   .pill {
     display: inline-flex;
     align-items: center;
@@ -348,7 +350,7 @@
     font-size: 12px;
     font-weight: 700;
     padding: 4px 10px;
-    border-radius: 8px;
+    border-radius: 999px;
     border: 1px solid transparent;
   }
 

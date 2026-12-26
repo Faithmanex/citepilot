@@ -4,7 +4,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent, cleanup, act } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 
-import Header, { NAV_CATEGORIES } from "../Header";
+import Header, { NAV_LINKS } from "../Header";
 import Hero from "../Hero";
 import FeatureTriptych from "../FeatureTriptych";
 import EnterpriseBand from "../EnterpriseBand";
@@ -36,50 +36,15 @@ describe("Milestone 3 Empirical Adversarial Challenge: Header & Navigation Subsy
     cleanup();
   });
 
-  it("handles rapid sequential hover and unhover transitions across all 5 navigation categories without stuck states", () => {
+  it("renders all 4 flat navigation links with valid hash targets and no dropdown menus", () => {
     render(<Header />);
 
-    // Rapid hover simulation across categories
-    NAV_CATEGORIES.forEach((cat) => {
-      const trigger = screen.getByTestId(`nav-trigger-${cat.id}`);
-      const parentWrapper = trigger.parentElement!;
-
-      // Mouse enter opens dropdown
-      fireEvent.mouseEnter(parentWrapper);
-      expect(screen.getByTestId(`nav-popover-${cat.id}`)).toBeInTheDocument();
-
-      // Mouse leave closes dropdown
-      fireEvent.mouseLeave(parentWrapper);
-      expect(screen.queryByTestId(`nav-popover-${cat.id}`)).toBeNull();
+    NAV_LINKS.forEach((item) => {
+      const link = screen.getByTestId(`nav-link-${item.id}`);
+      expect(link).toBeInTheDocument();
+      expect(link).toHaveAttribute("href", item.href);
     });
-  });
-
-  it("closes active dropdown immediately upon Escape keypress", () => {
-    render(<Header />);
-    const trigger = screen.getByTestId("nav-trigger-product");
-    fireEvent.click(trigger);
-    expect(screen.getByTestId("nav-popover-product")).toBeInTheDocument();
-
-    // Fire Escape keydown on document
-    fireEvent.keyDown(document, { key: "Escape", code: "Escape" });
-    expect(screen.queryByTestId("nav-popover-product")).toBeNull();
-  });
-
-  it("closes active dropdown when clicking outside of the header boundary", () => {
-    render(
-      <div>
-        <div data-testid="outside-area">Outside Content</div>
-        <Header />
-      </div>
-    );
-    const trigger = screen.getByTestId("nav-trigger-solutions");
-    fireEvent.click(trigger);
-    expect(screen.getByTestId("nav-popover-solutions")).toBeInTheDocument();
-
-    // Click outside
-    const outsideArea = screen.getByTestId("outside-area");
-    fireEvent.mouseDown(outsideArea);
-    expect(screen.queryByTestId("nav-popover-solutions")).toBeNull();
+    expect(screen.queryByRole("menu")).toBeNull();
   });
 
   it("stress tests mobile hamburger menu: 100 rapid toggle clicks without state desynchronization", () => {
@@ -108,41 +73,30 @@ describe("Milestone 3 Empirical Adversarial Challenge: Header & Navigation Subsy
     expect(screen.queryByTestId("header-mobile-drawer")).toBeNull();
   });
 
-  it("allows expanding and collapsing multiple mobile category accordions and clicking sub-links closes the drawer", () => {
+  it("closes mobile drawer when clicking a mobile navigation link", () => {
     render(<Header />);
     const toggleBtn = screen.getByTestId("header-mobile-toggle");
     fireEvent.click(toggleBtn);
 
-    // Expand product category
-    const productCatBtn = screen.getByTestId("mobile-nav-cat-product");
-    fireEvent.click(productCatBtn);
-    const productItems = screen.getByTestId("mobile-nav-items-product");
-    expect(productItems).toBeInTheDocument();
-
-    // Click a sub-link inside product category
-    const firstLink = productItems.querySelector("a")!;
-    expect(firstLink).toBeInTheDocument();
-    fireEvent.click(firstLink);
+    const productLink = screen.getByTestId("mobile-nav-link-product");
+    expect(productLink).toBeInTheDocument();
+    fireEvent.click(productLink);
 
     // Mobile drawer should now be closed
     expect(screen.queryByTestId("header-mobile-drawer")).toBeNull();
   });
 
-  it("enforces Grammarly design tokens on Header: 8px border-radius standard, zero drop shadows, and 64px height", () => {
+  it("enforces green-theme design tokens on Header: 10px button radius, #C7BC9F rule border, zero drop shadows, and 64px height", () => {
     render(<Header />);
     const header = screen.getByTestId("landing-header");
     expect(header).toHaveClass("h-16");
     expect(header).toHaveClass("sticky");
     expect(header).toHaveClass("top-0");
     expect(header).toHaveClass("border-b");
-    expect(header).toHaveClass("border-[#d9cfb8]");
+    expect(header).toHaveClass("border-[#C7BC9F]");
 
-    // Verify desktop buttons have rounded-lg (8px) and zero shadows
-    const loginBtn = screen.getByTestId("header-btn-login");
     const signupBtn = screen.getByTestId("header-btn-signup");
-    expect(loginBtn.className).toContain("rounded-lg");
-    expect(loginBtn.className).toContain("shadow-none");
-    expect(signupBtn.className).toContain("rounded-lg");
+    expect(signupBtn.className).toContain("rounded-[10px]");
     expect(signupBtn.className).toContain("shadow-none");
   });
 });
@@ -284,11 +238,10 @@ describe("Milestone 3 Empirical Adversarial Challenge: Responsive Viewport Grid 
     // Headline tracking and responsive font sizes
     const headline = screen.getByTestId("hero-headline");
     expect(headline.className).toContain("font-display");
-    expect(headline.className).toContain("tracking-[-0.0100em]");
+    expect(headline.className).toContain("tracking-[-0.03em]");
     expect(headline.className).toContain("text-3xl");
     expect(headline.className).toContain("sm:text-5xl");
-    expect(headline.className).toContain("md:text-6xl");
-    expect(headline.className).toContain("lg:text-[64px]");
+    expect(headline.className).toContain("md:text-[58px]");
 
     // Dual CTAs responsiveness: flex-col on mobile, flex-row on sm+
     const subtext = headline.nextElementSibling;
@@ -297,9 +250,11 @@ describe("Milestone 3 Empirical Adversarial Challenge: Responsive Viewport Grid 
     expect(ctaContainer?.className).toContain("flex-col");
     expect(ctaContainer?.className).toContain("sm:flex-row");
 
-    // Interactive Demo Showcase container max width 1200px
+    // Static Manuscript Preview card max width 820px
     const demoContainer = screen.getByTestId("hero-demo-container");
-    expect(demoContainer.className).toContain("max-w-[1200px]");
+    expect(demoContainer.className).toContain("max-w-[820px]");
+    expect(demoContainer.className).toContain("rounded-[16px]");
+    expect(demoContainer.className).toContain("border-[#C7BC9F]");
   });
 
   it("verifies FeatureTriptych 3-card grid: 1 col on mobile, 3 cols on lg (1024px+)", () => {
@@ -309,7 +264,7 @@ describe("Milestone 3 Empirical Adversarial Challenge: Responsive Viewport Grid 
     expect(grid.className).toContain("grid-cols-1");
     expect(grid.className).toContain("lg:grid-cols-3");
 
-    // Verify each card enforces 8px radius standard, hairline border, and zero drop shadows
+    // Verify each card enforces 16px card radius, #C7BC9F rule border, and zero drop shadows
     const cards = [
       screen.getByTestId("triptych-card-discovery"),
       screen.getByTestId("triptych-card-verification"),
@@ -317,8 +272,8 @@ describe("Milestone 3 Empirical Adversarial Challenge: Responsive Viewport Grid 
     ];
 
     cards.forEach((card) => {
-      expect(card.className).toContain("rounded-[8px]");
-      expect(card.className).toContain("border-[#d9cfb8]");
+      expect(card.className).toContain("rounded-[16px]");
+      expect(card.className).toContain("border-[#C7BC9F]");
       expect(card.className).toContain("shadow-none");
     });
   });

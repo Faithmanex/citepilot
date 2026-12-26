@@ -119,7 +119,7 @@ describe("product copy matches implemented behaviour", () => {
     const { container } = render(<Hero />);
     const text = visibleText(container);
 
-    expect(text).toContain("audits a manuscript in one pass");
+    expect(text).toContain("checks your manuscript for missing references");
     expect(text).not.toMatch(/real time/i);
     expect(text).toContain("never used for training");
   });
